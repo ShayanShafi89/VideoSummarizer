@@ -1,8 +1,6 @@
 /*we have to Admin table,user type table,website benefits*/
-
 -- Use the VideoSummarizer database
 USE VideoSummarizer;
-
 -- Create the Users table
 CREATE TABLE Users (
     user_id INT PRIMARY KEY IDENTITY(1,1),   -- Unique ID for each user
@@ -13,7 +11,6 @@ CREATE TABLE Users (
     created_at DATETIME DEFAULT GETDATE(),   -- Date and time when the user was created
     last_login DATETIME                      -- Date and time when the user last logged in
 );
-
 -- Create the Admins table
 CREATE TABLE Admins (
     admin_id INT PRIMARY KEY IDENTITY(1,1),  -- Unique ID for each admin
