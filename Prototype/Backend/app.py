@@ -3,9 +3,50 @@ import networkx as nx
 from nltk.tokenize import sent_tokenize
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+import pyodbc 
 import numpy as np
+import base64
+from flask_cors import CORS
+
+
 
 app = Flask(__name__)
+CORS(app)  # Enables CORS for all routes
+conn = pyodbc.connect('DRIVER={SQL Server};SERVER=SHAYAN;DATABASE=VideoSummarizer;Trusted_Connection=yes')
+
+def add_cors_headers(response):
+    response.headers['Access-Control-Allow-Origin'] = '*'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type'
+    return response
+
+@app.route('/api/web-benefits/<int:id>', methods=['GET'])
+def get_web_benefit_by_id(id):
+    try:
+        cursor = conn.cursor()
+        cursor.execute("SELECT heading, description, image FROM webBenefits WHERE id = ?", (id,))
+
+        row = cursor.fetchone()
+        if row:
+            heading = row[0]
+            description = row[1]
+            image_data = base64.b64encode(row[2]).decode('utf-8')
+
+            benefit = {
+                'heading': heading,
+                'description': description,
+                'image': image_data
+            }
+
+            return jsonify(benefit)
+        else:
+            return jsonify({"error": "Benefit not found"}), 404
+    except Exception as e:
+        print(f"Error occurred: {str(e)}")  # Log the error
+        return jsonify({"error": "Internal Server Error"}), 500
+
+
+
+
 
 # TextRank Algorithm
 def textrank(text):
@@ -73,4 +114,4 @@ def api_summarize():
     return jsonify({'summary': summary})
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(port=5000)

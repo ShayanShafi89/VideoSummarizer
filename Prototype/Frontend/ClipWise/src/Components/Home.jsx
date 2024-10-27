@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import WebBenefits from "./WebBenefits"; // Adjust the import path if necessary
+import "./style.css";
 
 function Home() {
   const [youtubeURL, setYoutubeURL] = useState("");
@@ -65,6 +67,7 @@ function Home() {
           </button>
         </div>
       </div>
+      <WebBenefits />
     </>
   );
 }
