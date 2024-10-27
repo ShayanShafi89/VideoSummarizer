@@ -82,6 +82,14 @@ CREATE TABLE Feedback (
     FOREIGN KEY (user_id) REFERENCES Users(user_id) ON DELETE NO ACTION  -- Links feedback to user
 );
 
+CREATE TABLE webBenefits(
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    heading NVARCHAR(255),
+    description NVARCHAR(MAX),
+    image VARBINARY(MAX)
+);
+
+
 -- Stored procedure to add user feedback
 CREATE PROCEDURE AddUserFeedback
     @user_id INT,
@@ -192,7 +200,20 @@ VALUES
     ('Do I need to create an account to use YouTube Summary?', 'Yes, creating an account is required to save transcripts and track your summary history.', GETDATE()),
     ('Can I request summaries for specific YouTube videos?', 'Yes, you can paste a YouTube link into the platform to generate a summary for any video.', GETDATE());
 
+
+--Inserting Data into Web Benefits table
+INSERT INTO webBenefits (heading, description, image)
+SELECT
+    'Try it now, it’s quick, easy, and convenient!' AS heading,
+    'Cut through the noise and get to the point faster with our AI-powered YouTube Summary tool! If you’re tired of sifting through lengthy car reviews, this tool is perfect for you. It highlights the key pros and cons, giving you quick insights that save you time and hassle. Imagine watching less but knowing more—whether you’re a busy professional or a car enthusiast, this tool makes it easy to stay informed. With just a few clicks, you can make smarter decisions without the long video hours. Try it out and see how effortless staying updated can be!' AS description,
+    BulkColumn AS image
+FROM 
+    OPENROWSET(BULK 'D:\\VideoSummarizer\\Prototype\\Frontend\\ClipWise\\src\\Components\\Images\\Hero Image.png', SINGLE_BLOB) AS img;
+
 -- View the users and their types
 SELECT u.user_id, u.email, ut.user_type_name
 FROM Users u
 JOIN UserTypes ut ON u.user_type_id = ut.user_type_id;
+
+SELECT * FROM webBenefits;
+
