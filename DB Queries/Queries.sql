@@ -205,8 +205,8 @@ VALUES
 --Inserting Data into Web Benefits table
 INSERT INTO webBenefits (heading, description, image)
 SELECT
-    'Try it now, it’s quick, easy, and convenient!' AS heading,
-    'Cut through the noise and get to the point faster with our AI-powered YouTube Summary tool! If you’re tired of sifting through lengthy car reviews, this tool is perfect for you. It highlights the key pros and cons, giving you quick insights that save you time and hassle. Imagine watching less but knowing more—whether you’re a busy professional or a car enthusiast, this tool makes it easy to stay informed. With just a few clicks, you can make smarter decisions without the long video hours. Try it out and see how effortless staying updated can be!' AS description,
+    'Try it now, itï¿½s quick, easy, and convenient!' AS heading,
+    'Cut through the noise and get to the point faster with our AI-powered YouTube Summary tool! If youï¿½re tired of sifting through lengthy car reviews, this tool is perfect for you. It highlights the key pros and cons, giving you quick insights that save you time and hassle. Imagine watching less but knowing moreï¿½whether youï¿½re a busy professional or a car enthusiast, this tool makes it easy to stay informed. With just a few clicks, you can make smarter decisions without the long video hours. Try it out and see how effortless staying updated can be!' AS description,
     BulkColumn AS image
 FROM 
     OPENROWSET(BULK 'D:\\VideoSummarizer\\Prototype\\Frontend\\ClipWise\\src\\Components\\Images\\Hero Image.png', SINGLE_BLOB) AS img;
@@ -218,7 +218,7 @@ JOIN UserTypes ut ON u.user_type_id = ut.user_type_id;
 
 SELECT * FROM webBenefits;
 
-=======
+
 /*we have to Admin table,user type table,website benefits*/
 -- Use the VideoSummarizer database
 USE VideoSummarizer;
