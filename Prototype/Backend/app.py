@@ -46,6 +46,40 @@ def get_web_benefit_by_id(id):
 
 
 
+@app.route('/api/usecases', methods=['GET'])
+def get_usecase_cards():
+    try:
+        cursor = conn.cursor()
+        cursor.execute("SELECT id, image, heading, text FROM usecase")
+
+        rows = cursor.fetchall()
+        usecases = []
+
+        for row in rows:
+            id = row[0]
+            image_data = None
+            if row[1]:  # Check if image data exists
+                try:
+                    image_data = base64.b64encode(row[1]).decode('utf-8')
+                except Exception as e:
+                    print(f"Error encoding image data: {str(e)}")
+
+            heading = row[2]
+            text = row[3]
+
+            usecase = {
+                'id': id,
+                'image': image_data,
+                'heading': heading,
+                'text': text
+            }
+            usecases.append(usecase)
+
+        return jsonify(usecases)
+    except Exception as e:
+        print(f"Error occurred: {str(e)}")  # Log the error
+        return jsonify({"error": "Internal Server Error"}), 500
+
 
 
 # TextRank Algorithm

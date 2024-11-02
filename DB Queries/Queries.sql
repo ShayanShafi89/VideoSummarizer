@@ -90,6 +90,15 @@ CREATE TABLE webBenefits(
     image VARBINARY(MAX)
 );
 
+CREATE TABLE usecase (
+    id INT PRIMARY KEY IDENTITY(1,1), -- Auto-incrementing ID
+    image NVARCHAR(MAX),              -- Column for image URL or path
+    heading NVARCHAR(255),            -- Column for the heading
+    text NVARCHAR(MAX)                -- Column for the detailed text
+);
+
+
+
 
 -- Stored procedure to add user feedback
 CREATE PROCEDURE AddUserFeedback
@@ -217,3 +226,41 @@ FROM Users u
 JOIN UserTypes ut ON u.user_type_id = ut.user_type_id;
 
 SELECT * FROM webBenefits;
+
+
+-- Inserting Data into UseCase table
+INSERT INTO usecase (heading, text, image)
+SELECT
+    'Automated Video Summarization' AS heading,
+    'Get the gist of lengthy car review videos in minutes! This feature creates quick summaries, highlighting key insights using smart NLP algorithms, so you can make informed decisions without watching the entire video.' AS text,
+    BulkColumn AS image
+FROM 
+    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img
+
+UNION ALL
+
+SELECT
+    'Pros and Cons Extraction' AS heading,
+    'Know what to expect from a car before you buy it! This tool extracts the pros and cons from video reviews, giving you a balanced view of each vehicle based on sentiments expressed in the footage.' AS text,
+    BulkColumn AS image
+FROM 
+    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img
+
+UNION ALL
+
+SELECT
+    'Comment Sentiment Analysis' AS heading,
+    'See what others are saying! This feature analyzes viewer comments to capture public opinion on car models, helping you uncover trends and common concerns before making a choice.' AS text,
+    BulkColumn AS image
+FROM 
+    OPENROWSET(BULK '"C:\Users\HP\Downloads\youtube-icon-6739344_1280.jpg"', SINGLE_BLOB) AS img
+
+UNION ALL
+
+SELECT
+    'User-Friendly Interface for Summaries' AS heading,
+    'Accessing summaries has never been easier! Simply paste a YouTube link, and get instant video summaries in a user-friendly format, making your car shopping experience smooth and enjoyable.' AS text,
+    BulkColumn AS image
+FROM 
+    OPENROWSET(BULK '"C:\Users\HP\Downloads\youtube-icon-6739344_1280.jpg"', SINGLE_BLOB) AS img;
+
