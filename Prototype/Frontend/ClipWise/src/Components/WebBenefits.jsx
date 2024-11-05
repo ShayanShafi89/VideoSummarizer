@@ -3,27 +3,27 @@ import "./style.css";
 
 function WebBenefits() {
   const [benefit, setBenefit] = useState(null);
-  const [id] = useState(1); 
+  const [id] = useState(1);
 
   useEffect(() => {
     const fetchBenefitById = () => {
       fetch(`http://localhost:5000/api/web-benefits/${id}`)
         .then((response) => {
-          console.log("Response status:", response.status); 
+          console.log("Response status:", response.status);
           if (!response.ok) {
             throw new Error("No benefit found for the given ID.");
           }
           return response.json();
         })
         .then((data) => {
-          console.log("Fetched data:", data); 
+          console.log("Fetched data:", data);
           setBenefit(data);
         })
         .catch((error) => console.error("Error fetching data:", error));
     };
 
-    fetchBenefitById(); 
-  }, [id]); 
+    fetchBenefitById();
+  }, [id]);
 
   return (
     <div>

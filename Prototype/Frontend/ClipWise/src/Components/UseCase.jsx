@@ -6,7 +6,12 @@ function UseCase() {
 
   useEffect(() => {
     fetch("http://localhost:5000/api/usecases")
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        return response.json();
+      })
       .then((data) => {
         console.log("Fetched data:", data);
         setUseCases(data);
@@ -16,8 +21,8 @@ function UseCase() {
 
   return (
     <div className="card-container">
-      {useCases.length > 0 ? ( 
-        useCases.slice(0, 4).map((useCase) => ( 
+      {useCases.length > 0 ? (
+        useCases.slice(0, 4).map((useCase) => (
           <div className="card" key={useCase.id}>
             {useCase.image ? (
               <img
@@ -28,12 +33,14 @@ function UseCase() {
             ) : (
               <div className="card-image-placeholder">No Image Available</div>
             )}
-            <h2 className="card-heading">{useCase.heading}</h2>
-            <p className="card-text">{useCase.text}</p>
+            <div className="card-content">
+              <h2 className="card-heading">{useCase.heading}</h2>
+              <p className="card-text">{useCase.text}</p>
+            </div>
           </div>
         ))
       ) : (
-        <p>No use cases available.</p> 
+        <p>No use cases available.</p>
       )}
     </div>
   );
