@@ -90,6 +90,40 @@ CREATE TABLE webBenefits(
     image VARBINARY(MAX)
 );
 
+CREATE TABLE usecase (
+    id INT PRIMARY KEY IDENTITY(1,1), -- Auto-incrementing ID
+    image VARBINARY(MAX),             -- Column for binary image data
+    heading NVARCHAR(255),            -- Column for the heading
+    text NVARCHAR(MAX)                -- Column for the detailed text
+);
+
+CREATE TABLE reviews (
+    id INT PRIMARY KEY IDENTITY(1,1),
+    user_name VARCHAR(255) NOT NULL,
+    rating INT NOT NULL,
+    review_text TEXT NOT NULL,
+    profile_image VARBINARY(MAX),  -- Binary data for the image
+    created_at DATETIME DEFAULT GETDATE()
+);
+
+
+INSERT INTO reviews (user_name, rating, review_text, profile_image)
+VALUES 
+('John Doe', 5, 'Great service, highly recommend!', 
+ (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\American Psycho (2000).jpeg', SINGLE_BLOB) AS ImageFile)),
+('Jane Smith', 4, 'Had a fantastic experience!', 
+ (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\Christian Bale.jpeg', SINGLE_BLOB) AS ImageFile)),
+('Alice Brown', 5, 'The team was very helpful and friendly.', 
+ (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\American Psycho (2000).jpeg', SINGLE_BLOB) AS ImageFile)),
+('John Doe1', 5, 'Great service, highly recommend!', 
+ (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\Patrick Bateman.jpeg', SINGLE_BLOB) AS ImageFile)),
+('Jane Smith1', 4, 'Had a fantastic experience!', 
+ (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\Patrick Bateman.jpeg', SINGLE_BLOB) AS ImageFile)),
+('Alice Brown1', 5, 'The team was very helpful and friendly.', 
+ (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\Christian Bale.jpeg', SINGLE_BLOB) AS ImageFile));
+
+
+
 
 -- Stored procedure to add user feedback
 CREATE PROCEDURE AddUserFeedback
@@ -201,6 +235,8 @@ VALUES
     ('Do I need to create an account to use YouTube Summary?', 'Yes, creating an account is required to save transcripts and track your summary history.', GETDATE()),
     ('Can I request summaries for specific YouTube videos?', 'Yes, you can paste a YouTube link into the platform to generate a summary for any video.', GETDATE());
 
+SELECT * FROM FAQ;
+
 
 --Inserting Data into Web Benefits table
 INSERT INTO webBenefits (heading, description, image)
@@ -217,3 +253,41 @@ FROM Users u
 JOIN UserTypes ut ON u.user_type_id = ut.user_type_id;
 
 SELECT * FROM webBenefits;
+
+
+-- Inserting Data into UseCase table
+INSERT INTO usecase (heading, text, image)
+SELECT
+    'Automated Video Summarization' AS heading,
+    'Get the gist of lengthy car review videos in minutes! This feature creates quick summaries, highlighting key insights using smart NLP algorithms, so you can make informed decisions without watching the entire video.' AS text,
+    BulkColumn AS image
+FROM 
+    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img
+
+UNION ALL
+
+SELECT
+    'Pros and Cons Extraction' AS heading,
+    'Know what to expect from a car before you buy it! This tool extracts the pros and cons from video reviews, giving you a balanced view of each vehicle based on sentiments expressed in the footage.' AS text,
+    BulkColumn AS image
+FROM 
+    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img
+
+UNION ALL
+
+SELECT
+    'Comment Sentiment Analysis' AS heading,
+    'See what others are saying! This feature analyzes viewer comments to capture public opinion on car models, helping you uncover trends and common concerns before making a choice.' AS text,
+    BulkColumn AS image
+FROM 
+    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img
+
+UNION ALL
+
+SELECT
+    'User-Friendly Interface for Summaries' AS heading,
+    'Accessing summaries has never been easier! Simply paste a YouTube link, and get instant video summaries in a user-friendly format, making your car shopping experience smooth and enjoyable.' AS text,
+    BulkColumn AS image
+FROM 
+    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img;
+
