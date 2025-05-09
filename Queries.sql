@@ -14,6 +14,17 @@ CREATE TABLE Users (
     last_login DATETIME                      -- Date and time when the user last logged in
 );
 
+CREATE TABLE GoogleUsers (
+    user_id INT IDENTITY PRIMARY KEY, -- Unique ID for each user
+    google_id VARCHAR(255) UNIQUE NOT NULL, -- Google ID
+    name VARCHAR(255) NOT NULL, -- User's Name
+    email VARCHAR(255) NOT NULL, -- User's Email
+    picture VARCHAR(255), -- User's Picture URL
+    created_at DATETIME DEFAULT GETDATE(), -- Account creation date
+    updated_at DATETIME DEFAULT GETDATE() -- Last update date
+);
+
+
 CREATE TABLE Users1 (
     userid INT PRIMARY KEY IDENTITY(1,1),
     name NVARCHAR(MAX) NOT NULL,
