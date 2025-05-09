@@ -1,0 +1,11 @@
+flask
+flask-caching
+flask-compress
+flask-cors
+pydub
+pyodbc
+youtube-transcript-api
+transformers
+tensorflow
+nltk
+orjson

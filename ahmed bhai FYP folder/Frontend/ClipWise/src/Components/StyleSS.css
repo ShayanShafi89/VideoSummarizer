@@ -1,0 +1,131 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e6e6fa, #d3d3d3); /* Soft gradient for a calm look */
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Common Container Styles for both Sign Up and Sign In */
+.sign-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sign-container h2 {
+    text-align: center;
+    color: #6a5acd; /* Soft purple theme */
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+/* Form Styles */
+.sign-container form div {
+    margin-bottom: 15px;
+}
+
+.sign-container label {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.sign-container input {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sign-container input:focus {
+    border-color: #6a5acd; /* Highlight border on focus */
+    box-shadow: 0 0 5px rgba(106, 92, 205, 0.5); /* Subtle shadow for focus */
+    outline: none;
+}
+
+/* Button Styles */
+.sign-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #6a5acd; /* Primary button color */
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.sign-container button:hover {
+    background-color: #5a4aad; /* Slightly darker on hover */
+}
+
+.sign-container button:active {
+    background-color: #4a3d8d; /* Even darker on click */
+    transform: scale(0.98); /* Slight shrink effect */
+}
+
+/* Media Query for Responsive Design */
+@media (max-width: 768px) {
+    .sign-container {
+        padding: 15px;
+    }
+
+    .sign-container h2 {
+        font-size: 1.6rem;
+    }
+
+    .sign-container input,
+    .sign-container button {
+        font-size: 1rem;
+    }
+}
+.message {
+    padding: 10px;
+    margin-top: 20px;
+    text-align: center;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+  
+  .message.success {
+    background-color: #4CAF50; /* Green for success */
+    color: white;
+  }
+  
+  .message.error {
+    background-color: #f44336; /* Red for error */
+    color: white;
+  }
+
+  .google-signin button {
+    background-color: #4a3d8d;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  
+  .google-signin button:hover {
+    background-color: #4a3d8d;
+  }
+  

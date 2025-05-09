@@ -1,6 +1,7 @@
-<<<<<<< HEAD
 /*we have to Admin table,user type table,website benefits*/
 -- Use the VideoSummarizer database
+create database VideoSummarizer
+
 USE VideoSummarizer;
 -- Create the Users table
 CREATE TABLE Users (
@@ -12,6 +13,26 @@ CREATE TABLE Users (
     created_at DATETIME DEFAULT GETDATE(),   -- Date and time when the user was created
     last_login DATETIME                      -- Date and time when the user last logged in
 );
+
+CREATE TABLE Users1 (
+    userid INT PRIMARY KEY IDENTITY(1,1),
+    name NVARCHAR(MAX) NOT NULL,
+    email NVARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NULL,
+    google_id VARCHAR(255) UNIQUE,
+    picture NVARCHAR(MAX)
+);
+ALTER TABLE Users1
+DROP CONSTRAINT UQ__Users1__CCBDE7DC69165960;
+
+ALTER TABLE Users1
+ADD CONSTRAINT UQ__Users1__CCBDE7DC69165960 UNIQUE (google_id);
+
+delete from Users1
+select * from Users1
+
+ALTER TABLE Users1
+ADD name nvarchar(max) NOT NULL;
 -- Create the Admins table
 CREATE TABLE Admins (
     admin_id INT PRIMARY KEY IDENTITY(1,1),  -- Unique ID for each admin
@@ -64,6 +85,9 @@ CREATE TABLE Summaries (
     FOREIGN KEY (pros_cons_id) REFERENCES ProsCons(pros_cons_id) -- Links summary to pros and cons
 );
 
+select * from Summaries;
+
+
 -- Create the FAQ table
 CREATE TABLE FAQ (
     faq_id INT PRIMARY KEY IDENTITY(1,1),   -- Unique ID for each FAQ
@@ -102,25 +126,39 @@ CREATE TABLE reviews (
     user_name VARCHAR(255) NOT NULL,
     rating INT NOT NULL,
     review_text TEXT NOT NULL,
-    profile_image VARBINARY(MAX),  -- Binary data for the image
-    created_at DATETIME DEFAULT GETDATE()
 );
 
+ALTER TABLE reviews
+ADD admin_id INT NULL; -- NULL by default; populated when a review is removed by an admin
 
-INSERT INTO reviews (user_name, rating, review_text, profile_image)
+-- Add a foreign key constraint to link 'reviews' to 'Admins'
+ALTER TABLE reviews
+ADD CONSTRAINT FK_reviews_admin_id FOREIGN KEY (admin_id)
+REFERENCES Admins(admin_id) ON DELETE SET NULL;
+
+INSERT INTO reviews (user_name, rating, review_text)
 VALUES 
-('John Doe', 5, 'Great service, highly recommend!', 
- (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\American Psycho (2000).jpeg', SINGLE_BLOB) AS ImageFile)),
-('Jane Smith', 4, 'Had a fantastic experience!', 
- (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\Christian Bale.jpeg', SINGLE_BLOB) AS ImageFile)),
-('Alice Brown', 5, 'The team was very helpful and friendly.', 
- (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\American Psycho (2000).jpeg', SINGLE_BLOB) AS ImageFile)),
-('John Doe1', 5, 'Great service, highly recommend!', 
- (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\Patrick Bateman.jpeg', SINGLE_BLOB) AS ImageFile)),
-('Jane Smith1', 4, 'Had a fantastic experience!', 
- (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\Patrick Bateman.jpeg', SINGLE_BLOB) AS ImageFile)),
-('Alice Brown1', 5, 'The team was very helpful and friendly.', 
- (SELECT * FROM OPENROWSET(BULK N'D:\VideoSummarizer\DB Queries\Christian Bale.jpeg', SINGLE_BLOB) AS ImageFile));
+    ('John Doe', 5, 'This is an excellent product! Highly recommend it.'),
+    ('Jane Smith', 4, 'Good product, but there are some areas for improvement.'),
+    ('Alice Johnson', 5, 'Amazing quality and fast shipping! Very satisfied.'),
+    ('Bob Brown', 3, 'It works well, but it took too long to arrive.'),
+    ('Sarah Lee', 4, 'Great product, but could be a bit more affordable.'),
+    ('Michael Davis', 5, 'Exceeded my expectations! Will buy again.'),
+    ('Emily Clark', 2, 'The product didn’t meet my expectations. I am disappointed.'),
+    ('David Wilson', 4, 'Decent product for the price, but some features are lacking.'),
+    ('Olivia Harris', 5, 'Absolutely love this product! Worth every penny.'),
+    ('James White', 3, 'It’s okay, but it’s not as advertised.');
+
+
+ select * from reviews
+ DELETE FROM reviews;
+
+
+-- Drop the default constraint
+-- Now drop the 'created_at' column
+ALTER TABLE reviews
+DROP COLUMN created_at;
+
 
 
 
@@ -245,8 +283,11 @@ SELECT
     'Cut through the noise and get to the point faster with our AI-powered YouTube Summary tool! If you�re tired of sifting through lengthy car reviews, this tool is perfect for you. It highlights the key pros and cons, giving you quick insights that save you time and hassle. Imagine watching less but knowing more�whether you�re a busy professional or a car enthusiast, this tool makes it easy to stay informed. With just a few clicks, you can make smarter decisions without the long video hours. Try it out and see how effortless staying updated can be!' AS description,
     BulkColumn AS image
 FROM 
-    OPENROWSET(BULK 'D:\\VideoSummarizer\\Prototype\\Frontend\\ClipWise\\src\\Components\\Images\\Hero Image.png', SINGLE_BLOB) AS img;
+    OPENROWSET(BULK 'C:\Users\Shayan Shafi\Disk\FYP\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\Hero Image1.png', SINGLE_BLOB) AS img;
 
+select * from webBenefits
+DROP TABLE webBenefits;
+delete from webBenefits
 -- View the users and their types
 SELECT u.user_id, u.email, ut.user_type_name
 FROM Users u
@@ -254,7 +295,9 @@ JOIN UserTypes ut ON u.user_type_id = ut.user_type_id;
 
 SELECT * FROM webBenefits;
 
-
+delete from usecase
+select * from usecase
+-- Inserting Data into UseCase table
 -- Inserting Data into UseCase table
 INSERT INTO usecase (heading, text, image)
 SELECT
@@ -262,7 +305,7 @@ SELECT
     'Get the gist of lengthy car review videos in minutes! This feature creates quick summaries, highlighting key insights using smart NLP algorithms, so you can make informed decisions without watching the entire video.' AS text,
     BulkColumn AS image
 FROM 
-    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img
+    OPENROWSET(BULK 'C:\Users\Shayan Shafi\Disk\FYP\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\1-removebg-preview.png', SINGLE_BLOB) AS img
 
 UNION ALL
 
@@ -271,7 +314,7 @@ SELECT
     'Know what to expect from a car before you buy it! This tool extracts the pros and cons from video reviews, giving you a balanced view of each vehicle based on sentiments expressed in the footage.' AS text,
     BulkColumn AS image
 FROM 
-    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img
+    OPENROWSET(BULK 'C:\Users\Shayan Shafi\Disk\FYP\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\4-removebg-preview.png', SINGLE_BLOB) AS img
 
 UNION ALL
 
@@ -280,7 +323,7 @@ SELECT
     'See what others are saying! This feature analyzes viewer comments to capture public opinion on car models, helping you uncover trends and common concerns before making a choice.' AS text,
     BulkColumn AS image
 FROM 
-    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img
+    OPENROWSET(BULK 'C:\Users\Shayan Shafi\Disk\FYP\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\2-removebg-preview.png', SINGLE_BLOB) AS img
 
 UNION ALL
 
@@ -289,5 +332,10 @@ SELECT
     'Accessing summaries has never been easier! Simply paste a YouTube link, and get instant video summaries in a user-friendly format, making your car shopping experience smooth and enjoyable.' AS text,
     BulkColumn AS image
 FROM 
-    OPENROWSET(BULK 'D:\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\youtube-icon-6739344_1280.jpg', SINGLE_BLOB) AS img;
+    OPENROWSET(BULK 'C:\Users\Shayan Shafi\Disk\FYP\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\5-removebg-preview.png', SINGLE_BLOB) AS img;
 
+
+ALTER TABLE Users1 ADD google_id VARCHAR(255) UNIQUE;
+ALTER TABLE Users1 ALTER COLUMN password VARCHAR(255) NULL;
+ALTER TABLE Users1 ADD picture NVARCHAR(MAX);
+delete from Users1
