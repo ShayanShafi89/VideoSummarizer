@@ -33,6 +33,15 @@ CREATE TABLE Users1 (
     google_id VARCHAR(255) UNIQUE,
     picture NVARCHAR(MAX)
 );
+SELECT i.name AS IndexName
+FROM sys.indexes i
+JOIN sys.index_columns ic ON i.object_id = ic.object_id AND i.index_id = ic.index_id
+JOIN sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id
+WHERE OBJECT_NAME(i.object_id) = 'Users1' AND i.is_unique = 1 AND c.name = 'email';
+
+ALTER TABLE Users1
+DROP CONSTRAINT UQ__Users1__AB6E616461F90F79;
+
 ALTER TABLE Users1
 DROP CONSTRAINT UQ__Users1__CCBDE7DC69165960;
 
@@ -99,6 +108,8 @@ CREATE TABLE Summaries (
 select * from Summaries;
 
 
+
+
 -- Create the FAQ table
 CREATE TABLE FAQ (
     faq_id INT PRIMARY KEY IDENTITY(1,1),   -- Unique ID for each FAQ
@@ -138,6 +149,27 @@ CREATE TABLE reviews (
     rating INT NOT NULL,
     review_text TEXT NOT NULL,
 );
+
+
+CREATE TABLE UserSummaries (
+    summary_id INT PRIMARY KEY IDENTITY(1,1),
+    userid INT NOT NULL,
+    source_type NVARCHAR(50),
+    source_title NVARCHAR(255),
+    summary_text NVARCHAR(MAX) NOT NULL,
+    created_at DATETIME DEFAULT GETDATE(),
+
+    FOREIGN KEY (userid) REFERENCES Users1(userid) ON DELETE NO ACTION
+);
+
+
+-- Suppose userid 1 exists in Users1
+INSERT INTO UserSummaries (userid, source_type, source_title, summary_text)
+VALUES (13, 'YouTube', 'Toyota Car Review', 'This is a summary...');
+
+
+SELECT * FROM Users1;
+
 
 ALTER TABLE reviews
 ADD admin_id INT NULL; -- NULL by default; populated when a review is removed by an admin
