@@ -15,24 +15,27 @@ CREATE TABLE Users (
 );
 
 CREATE TABLE GoogleUsers (
-    user_id INT IDENTITY PRIMARY KEY, -- Unique ID for each user
-    google_id VARCHAR(255) UNIQUE NOT NULL, -- Google ID
-    name VARCHAR(255) NOT NULL, -- User's Name
-    email VARCHAR(255) NOT NULL, -- User's Email
-    picture VARCHAR(255), -- User's Picture URL
-    created_at DATETIME DEFAULT GETDATE(), -- Account creation date
-    updated_at DATETIME DEFAULT GETDATE() -- Last update date
+    id INT PRIMARY KEY IDENTITY(1,1),
+    google_id NVARCHAR(255) UNIQUE NOT NULL,
+    name NVARCHAR(100),
+    email NVARCHAR(100),
+    picture NVARCHAR(255),
+    created_at DATETIME DEFAULT GETDATE(),
+    updated_at DATETIME
 );
+
 
 
 CREATE TABLE Users1 (
     userid INT PRIMARY KEY IDENTITY(1,1),
-    name NVARCHAR(MAX) NOT NULL,
-    email NVARCHAR(150) NOT NULL UNIQUE,
-    password VARCHAR(255) NULL,
-    google_id VARCHAR(255) UNIQUE,
-    picture NVARCHAR(MAX)
+    name NVARCHAR(100) NOT NULL,
+    email NVARCHAR(100) UNIQUE NOT NULL,
+    password NVARCHAR(255) NOT NULL,
+    google_id NVARCHAR(255) UNIQUE,
+    picture NVARCHAR(255),
+    created_at DATETIME DEFAULT GETDATE()
 );
+
 SELECT i.name AS IndexName
 FROM sys.indexes i
 JOIN sys.index_columns ic ON i.object_id = ic.object_id AND i.index_id = ic.index_id
@@ -150,17 +153,18 @@ CREATE TABLE reviews (
     review_text TEXT NOT NULL,
 );
 
-
 CREATE TABLE UserSummaries (
     summary_id INT PRIMARY KEY IDENTITY(1,1),
-    userid INT NOT NULL,
+    userid NVARCHAR(255) NOT NULL, -- Changed to NVARCHAR to store Google IDs
     source_type NVARCHAR(50),
     source_title NVARCHAR(255),
     summary_text NVARCHAR(MAX) NOT NULL,
     created_at DATETIME DEFAULT GETDATE(),
-
     FOREIGN KEY (userid) REFERENCES Users1(userid) ON DELETE NO ACTION
 );
+
+
+
 
 
 -- Suppose userid 1 exists in Users1
@@ -378,7 +382,29 @@ FROM
     OPENROWSET(BULK 'C:\Users\Shayan Shafi\Disk\FYP\VideoSummarizer\Prototype\Frontend\ClipWise\src\Components\Images\5-removebg-preview.png', SINGLE_BLOB) AS img;
 
 
-ALTER TABLE Users1 ADD google_id VARCHAR(255) UNIQUE;
-ALTER TABLE Users1 ALTER COLUMN password VARCHAR(255) NULL;
-ALTER TABLE Users1 ADD picture NVARCHAR(MAX);
-delete from Users1
+-- Alter the 'Users1' table to match the new structure
+-- Alter the 'Users1' table to change column data types
+ALTER TABLE Users1
+    ALTER COLUMN name NVARCHAR(100) NOT NULL;
+
+ALTER TABLE Users1
+    ALTER COLUMN email NVARCHAR(100) NOT NULL;
+
+ALTER TABLE Users1
+    ALTER COLUMN password NVARCHAR(255) NOT NULL;
+
+
+-- Modify the existing columns in the 'Users1' table
+ALTER TABLE Users1
+    ALTER COLUMN name NVARCHAR(100) NOT NULL;
+
+ALTER TABLE Users1
+    ALTER COLUMN email NVARCHAR(100) NOT NULL;
+
+ALTER TABLE Users1
+    ALTER COLUMN password NVARCHAR(255) NOT NULL;
+
+-- Add the UNIQUE constraint to 'google_id' (if it's not already unique)
+ALTER TABLE Users1
+    ADD CONSTRAINT UQ_GoogleId UNIQUE (google_id);
+
