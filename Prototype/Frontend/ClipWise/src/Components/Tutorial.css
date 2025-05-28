@@ -1,0 +1,570 @@
+/* Tutorial Page Styles */
+.tutorial-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--gray-50), var(--gray-100));
+  padding-top: 60px; /* Add padding to account for fixed navbar */
+}
+
+/* Header Section */
+.tutorial-header {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  padding: 4rem 2rem;
+  text-align: center;
+  color: white;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.tutorial-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.tutorial-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.tutorial-header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  line-height: 1.6;
+}
+
+/* Tutorial Steps */
+.tutorial-steps {
+  margin-top: -5rem; /* Adjust to create overlap with header */
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.steps-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.steps-timeline {
+  display: flex;
+  align-items: stretch;
+  gap: 2rem;
+  padding: 1rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-light) transparent;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+
+.steps-timeline::-webkit-scrollbar {
+  height: 6px;
+}
+
+.steps-timeline::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.steps-timeline::-webkit-scrollbar-thumb {
+  background-color: var(--primary-light);
+  border-radius: 3px;
+}
+
+.timeline-step {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.step-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--gray-200);
+  position: relative;
+  transition: all 0.3s ease;
+  width: 300px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.step-number {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 32px;
+  height: 32px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.step-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.step-content h3 {
+  color: var(--dark-color);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.step-content p {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.connector-line {
+  flex: 0 0 60px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--primary-color) 0,
+    var(--primary-color) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  position: relative;
+  margin-top: 0;
+}
+
+.connector-line::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: var(--primary-color);
+  border-radius: 50%;
+}
+
+/* Pro Tips Section */
+.pro-tips {
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+}
+
+.pro-tips h2 {
+  text-align: center;
+  color: var(--dark-color);
+  font-size: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.pro-tips h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+  border-radius: 2px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.tip-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gray-200);
+}
+
+.tip-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-color);
+}
+
+.tip-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tip-card h3 {
+  color: var(--dark-color);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.tip-card p {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Help Section */
+.help-section {
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 0 2rem 4rem;
+}
+
+.help-section h2 {
+  text-align: center;
+  color: var(--dark-color);
+  font-size: 2rem;
+  margin-bottom: 3rem;
+}
+
+.help-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.help-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.help-card:hover {
+  transform: translateY(-5px);
+  background: var(--primary-color);
+}
+
+.help-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+}
+
+.help-card:hover .help-icon {
+  color: white;
+}
+
+.help-card h3 {
+  color: var(--dark-color);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.help-card p {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.help-card:hover h3,
+.help-card:hover p {
+  color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .tutorial-header {
+    padding: 3.5rem 2rem;
+  }
+
+  .steps-wrapper {
+    margin: 0 1rem;
+  }
+
+  .step-card {
+    width: 280px;
+    height: 170px;
+  }
+
+  .tips-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .tip-card {
+    height: 180px;
+    padding: 1.75rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .tutorial-header {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .tutorial-header h1 {
+    font-size: 2.25rem;
+  }
+
+  .tutorial-steps {
+    margin-top: -4rem;
+  }
+
+  .step-card {
+    width: 260px;
+    height: 160px;
+  }
+
+  .connector-line {
+    flex: 0 0 50px;
+  }
+
+  .tips-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tip-card {
+    height: 170px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tutorial-container {
+    padding-top: 65px;
+  }
+
+  .tutorial-header {
+    padding: 3rem 1.25rem;
+  }
+
+  .tutorial-header h1 {
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .tutorial-header p {
+    font-size: 1.1rem;
+    padding: 0 1rem;
+  }
+
+  .tutorial-steps {
+    margin-top: -3rem;
+  }
+
+  .steps-wrapper {
+    padding: 1.5rem 1rem;
+  }
+
+  .step-card {
+    width: 240px;
+    height: 150px;
+    padding: 1.25rem;
+  }
+
+  .step-content h3 {
+    font-size: 1rem;
+  }
+
+  .step-content p {
+    font-size: 0.85rem;
+  }
+
+  .connector-line {
+    flex: 0 0 40px;
+  }
+
+  .pro-tips {
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .pro-tips h2 {
+    font-size: 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .tips-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .tip-card {
+    height: auto;
+    min-height: 160px;
+    padding: 1.5rem;
+  }
+
+  .tip-icon {
+    font-size: 2.25rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tutorial-container {
+    padding-top: 60px;
+  }
+
+  .tutorial-header {
+    padding: 2.5rem 1rem;
+  }
+
+  .tutorial-header h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .tutorial-header p {
+    font-size: 1rem;
+    padding: 0;
+  }
+
+  .steps-wrapper {
+    padding: 1.25rem 0.75rem;
+    border-radius: 12px;
+  }
+
+  .steps-timeline {
+    gap: 1.5rem;
+    padding: 0.75rem;
+  }
+
+  .step-card {
+    width: 220px;
+    height: 140px;
+    padding: 1rem;
+  }
+
+  .step-number {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+    top: -10px;
+    left: -10px;
+  }
+
+  .connector-line {
+    flex: 0 0 30px;
+  }
+
+  .pro-tips {
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+  }
+
+  .pro-tips h2 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .tip-card {
+    min-height: 150px;
+    padding: 1.25rem;
+  }
+
+  .tip-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .tip-card h3 {
+    font-size: 1rem;
+  }
+
+  .tip-card p {
+    font-size: 0.85rem;
+  }
+
+  .tutorial-steps {
+    margin-top: -2.5rem;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) {
+  .step-card:hover {
+    transform: none;
+  }
+
+  .tip-card:hover {
+    transform: none;
+  }
+}
+
+/* High DPI Screen Optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .step-card {
+    border-width: 0.5px;
+  }
+
+  .tip-card {
+    border-width: 0.5px;
+  }
+}
+
+/* Landscape Mode Optimizations */
+@media (max-width: 900px) and (orientation: landscape) {
+  .tutorial-container {
+    padding-top: 60px;
+  }
+
+  .tutorial-header {
+    padding: 2rem 1.5rem;
+  }
+
+  .tutorial-steps {
+    margin-top: -2rem;
+  }
+
+  .step-card {
+    height: 130px;
+  }
+
+  .tip-card {
+    min-height: 140px;
+  }
+} 

@@ -1,0 +1,17 @@
+Flask==2.3.3
+Flask-Cors==4.0.0
+pyodbc==5.1.0
+pydub==0.25.1
+nltk==3.8.1
+youtube_transcript_api==0.6.1
+youtube_dl==2021.12.17
+transformers==4.40.1
+torch==2.7.0
+tensorflow==2.15.0
+speechrecognition==3.10.1
+ffmpeg-python==0.2.0
+google-auth==2.29.0
+google-auth-oauthlib==1.2.0
+requests==2.32.2
+cachecontrol==0.14.0
+langid==1.1.6
