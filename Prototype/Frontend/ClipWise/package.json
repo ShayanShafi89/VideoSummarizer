@@ -12,7 +12,7 @@
   "dependencies": {
     "@babel/preset-react": "^7.25.9",
     "@react-oauth/google": "^0.12.1",
-    "@vitejs/plugin-react": "^4.3.3",
+    "@vitejs/plugin-react": "^4.4.1",
     "axios": "^1.7.7",
     "jwt-decode": "^4.0.0",
     "react": "^18.3.1",
